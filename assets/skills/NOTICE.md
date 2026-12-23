@@ -1,0 +1,1 @@
+Technology icon paths sourced from [Simple Icons](https://github.com/simple-icons/simple-icons) (CC0-1.0). Brand names and logos remain the property of their respective owners and indicate technologies, not endorsement.
