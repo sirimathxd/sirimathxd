@@ -14,10 +14,6 @@ from xml.etree import ElementTree
 QUERY = """query($login: String!) {
   user(login: $login) {
     contributionsCollection {
-      totalCommitContributions
-      totalPullRequestContributions
-      totalIssueContributions
-      totalPullRequestReviewContributions
       contributionCalendar {
         totalContributions
         weeks { contributionDays { date contributionCount } }
@@ -133,10 +129,10 @@ def generate(collection: dict) -> dict[str, str]:
     body += txt(18, 185, "Past year · GitHub-visible activity", 10, "#94a3b8")
     return {
         "stats.svg": metric_card("GitHub statistics", [
-            ("Contributions", total), ("Commits", collection["totalCommitContributions"]),
-            ("Pull requests", collection["totalPullRequestContributions"]),
-            ("Issues", collection["totalIssueContributions"]),
-            ("PR reviews", collection["totalPullRequestReviewContributions"]),
+            ("Contributions", total), ("Active days", sum(n > 0 for n in days.values())),
+            ("Active weeks", sum(any(d["contributionCount"] > 0 for d in w["contributionDays"]) for w in weeks)),
+            ("Busiest day", max(days.values(), default=0)),
+            ("Longest streak (days)", longest),
         ], "Past year · GitHub-visible activity"),
         "streak.svg": svg("GitHub contribution streaks", 330, 200, body),
         "skyline.svg": skyline(weeks, total),

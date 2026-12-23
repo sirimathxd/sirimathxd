@@ -20,13 +20,13 @@ class ActivityTests(unittest.TestCase):
         d = date(2025, 12, 21)
         weeks = [{"contributionDays": [{"date": str(d+timedelta(days=w*7+i)), "contributionCount": (w+i)%7} for i in range(7)]} for w in range(53)]
         cal = {"totalContributions": 1000, "weeks": weeks}
-        result = generate({"contributionCalendar": cal, "totalCommitContributions": 700,
-            "totalPullRequestContributions": 12, "totalIssueContributions": 3,
-            "totalPullRequestReviewContributions": 2})
+        result = generate({"contributionCalendar": cal})
         self.assertEqual(set(result), {"stats.svg","streak.svg","skyline.svg"})
         for content in result.values():
             ElementTree.fromstring(content)
         self.assertIn("1,000", result["skyline.svg"])
+        self.assertIn("Active days", result["stats.svg"])
+        self.assertNotIn("Pull requests", result["stats.svg"])
         self.assertEqual(result["skyline.svg"].count("contributions</title>"), 371)
 
 
