@@ -63,31 +63,31 @@ def streaks(days: dict[date, int]) -> tuple[int, int]:
 def svg(title: str, width: int, height: int, body: str) -> str:
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
             f'viewBox="0 0 {width} {height}" role="img"><title>{escape(title)}</title>'
-            f'<rect x="1" y="1" width="{width-2}" height="{height-2}" rx="12" fill="#0d1117" stroke="#334155"/>'
+            f'<rect x="1" y="1" width="{width-2}" height="{height-2}" rx="12" fill="#0b0b0d" stroke="#414145"/>'
             f'<g font-family="monospace">{body}</g></svg>\n')
 
 
-def txt(x: int, y: int, value: str, size: int = 13, color: str = "#b6c2d1",
+def txt(x: int, y: int, value: str, size: int = 13, color: str = "#c5c5ca",
         anchor: str = "start", weight: str = "normal") -> str:
     return (f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" '
             f'font-weight="{weight}" text-anchor="{anchor}">{escape(value)}</text>')
 
 
 def metric_card(title: str, metrics: list[tuple[str, int]], subtitle: str) -> str:
-    body = txt(18, 30, title, 17, "#22d3ee", weight="bold")
+    body = txt(18, 30, title, 17, "#f15c6a", weight="bold")
     for i, (label, value) in enumerate(metrics):
         y = 58 + i * 25
-        body += txt(18, y, label, 13) + txt(312, y, f"{value:,}", 15, "#c4b5fd", "end", "bold")
-    body += txt(18, 185, subtitle, 10, "#94a3b8")
+        body += txt(18, y, label, 13) + txt(312, y, f"{value:,}", 15, "#e4e4e7", "end", "bold")
+    body += txt(18, 185, subtitle, 10, "#a1a1aa")
     return svg(title, 330, 200, body)
 
 
 def skyline(weeks: list[dict], total: int) -> str:
     # Each bar is one calendar day. Front/top/side polygons give an isometric footprint.
-    body = txt(22, 31, "CONTRIBUTION SKYLINE", 18, "#22d3ee", weight="bold")
+    body = txt(22, 31, "CONTRIBUTION SKYLINE", 18, "#f15c6a", weight="bold")
     body += txt(22, 53, f"{total:,} contributions · past year", 12)
-    colors = [("#172334", "#263348", "#1d293b"), ("#312e81", "#6557cb", "#423d96"),
-              ("#4c1d95", "#a78bfa", "#6d28d9"), ("#0e7490", "#67e8f9", "#0891b2")]
+    colors = [("#1e1e23", "#323236", "#26262a"), ("#48484e", "#81818b", "#626269"),
+              ("#767680", "#d4d4d8", "#a1a1aa"), ("#881d2c", "#f15c6a", "#aa2738")]
     cells = []
     for w, week in enumerate(weeks):
         for day in week["contributionDays"]:
@@ -107,9 +107,9 @@ def skyline(weeks: list[dict], total: int) -> str:
                  f'<path d="M{x} {ty} l9 2 v{h} l-9 -2Z" fill="{front}"/>'
                  f'<path d="M{x+9} {ty+2} l6 -4 v{h} l-6 4Z" fill="{side}"/>'
                  f'<path d="M{x} {ty} l6 -4 9 2 -6 4Z" fill="{top}"/></g>')
-    body += txt(22, 308, "One block = one day · height scales logarithmically", 11, "#94a3b8")
+    body += txt(22, 308, "One block = one day · height scales logarithmically", 11, "#a1a1aa")
     if cells:
-        body += txt(738, 308, str(max(c[2] for c in cells)), 11, "#94a3b8", "end")
+        body += txt(738, 308, str(max(c[2] for c in cells)), 11, "#a1a1aa", "end")
     return svg("3D GitHub contribution skyline", 760, 325, body)
 
 
@@ -120,13 +120,13 @@ def generate(collection: dict) -> dict[str, str]:
             for week in weeks for day in week["contributionDays"]}
     current, longest = streaks(days)
     total = cal["totalContributions"]
-    body = txt(18, 30, "Contribution streak", 17, "#22d3ee", weight="bold")
+    body = txt(18, 30, "Contribution streak", 17, "#f15c6a", weight="bold")
     body += txt(85, 67, "Current", 13, anchor="middle") + txt(245, 67, "Longest", 13, anchor="middle")
-    body += txt(85, 112, str(current), 33, "#c4b5fd", "middle", "bold")
-    body += txt(245, 112, str(longest), 33, "#67e8f9", "middle", "bold")
+    body += txt(85, 112, str(current), 33, "#e4e4e7", "middle", "bold")
+    body += txt(245, 112, str(longest), 33, "#f15c6a", "middle", "bold")
     body += txt(85, 135, "days", 12, anchor="middle") + txt(245, 135, "days", 12, anchor="middle")
-    body += '<path d="M165 55V140" stroke="#334155"/>'
-    body += txt(18, 185, "Past year · GitHub-visible activity", 10, "#94a3b8")
+    body += '<path d="M165 55V140" stroke="#414145"/>'
+    body += txt(18, 185, "Past year · GitHub-visible activity", 10, "#a1a1aa")
     return {
         "stats.svg": metric_card("GitHub statistics", [
             ("Contributions", total), ("Active days", sum(n > 0 for n in days.values())),

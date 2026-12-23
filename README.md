@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/banner.svg" alt="Sirimath — original cyberpunk anime programmer in rainy Tokyo" width="100%" />
+  <img src="assets/banner.svg" alt="Sirimath — moonlit anime fantasy illustration in silver and crimson" width="100%" />
   <p><strong>Software Engineer · Computer Science Undergraduate</strong></p>
   <p><a href="https://sirimath.net">sirimath.net</a></p>
   <img src="assets/terminal.svg" alt="Boot sequence: backend engineering, artificial intelligence, cybersecurity and DevOps" width="680" />
